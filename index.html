@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Thermodynamics Explorer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive Thermodynamics Explorer</h1>
+            <p>Explore fundamental concepts in thermodynamics through interactive visualizations</p>
+        </header>
+
+        <nav class="demo-selector">
+            <button class="demo-btn active" data-demo="pv-ts">P-V & T-s Diagrams</button>
+            <button class="demo-btn" data-demo="carnot">Carnot Cycle</button>
+            <button class="demo-btn" data-demo="ideal-gas">Ideal Gas Law</button>
+            <button class="demo-btn" data-demo="phase-diagram">Phase Diagram</button>
+            <button class="demo-btn" data-demo="heat-engines">Heat Engines</button>
+            <button class="demo-btn" data-demo="entropy">Entropy & Irreversibility</button>
+        </nav>
+
+        <main>
+            <!-- P-V and T-s Diagram Explorer -->
+            <section class="demo-section active" id="pv-ts">
+                <h2>P-V and T-s Diagram Explorer</h2>
+                <p>Explore how pressure, volume, temperature, and entropy relate to each other in thermodynamic systems.</p>
+                
+                <div class="controls">
+                    <div class="slider-group">
+                        <label for="pressure-slider">Pressure (bar): <span id="pressure-value">1.0</span></label>
+                        <input type="range" id="pressure-slider" min="0.1" max="100" step="0.1" value="1.0" class="log-scale">
+                    </div>
+                    <div class="slider-group">
+                        <label for="temperature-slider">Temperature (K): <span id="temperature-value">300</span></label>
+                        <input type="range" id="temperature-slider" min="50" max="1000" step="1" value="300">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper">
+                        <h3>Pressure vs Volume</h3>
+                        <canvas id="pv-chart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h3>Temperature vs Entropy</h3>
+                        <canvas id="ts-chart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <p><strong>Current State:</strong> <span id="pv-ts-state">Superheated vapor</span></p>
+                    <p><strong>Volume:</strong> <span id="volume-display">0.025 m³/kg</span></p>
+                    <p><strong>Entropy:</strong> <span id="entropy-display">7.35 kJ/kg·K</span></p>
+                </div>
+            </section>
+
+            <!-- Carnot Cycle Demo -->
+            <section class="demo-section" id="carnot">
+                <h2>Carnot Cycle Demonstration</h2>
+                <p>The Carnot cycle represents the most efficient heat engine operating between two thermal reservoirs.</p>
+                
+                <div class="controls">
+                    <div class="slider-group">
+                        <label for="hot-temp-slider">Hot Reservoir Temperature (K): <span id="hot-temp-value">600</span></label>
+                        <input type="range" id="hot-temp-slider" min="300" max="1000" step="10" value="600">
+                    </div>
+                    <div class="slider-group">
+                        <label for="cold-temp-slider">Cold Reservoir Temperature (K): <span id="cold-temp-value">300</span></label>
+                        <input type="range" id="cold-temp-slider" min="50" max="500" step="10" value="300">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper full-width">
+                        <h3>Carnot Cycle on T-s Diagram</h3>
+                        <canvas id="carnot-chart" width="600" height="400"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <div class="efficiency-display">
+                        <h3>Efficiency: <span id="carnot-efficiency">50.0%</span></h3>
+                        <p>η = 1 - T<sub>cold</sub>/T<sub>hot</sub> = <span id="efficiency-calculation">1 - 300/600 = 0.50</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ideal Gas Law Explorer -->
+            <section class="demo-section" id="ideal-gas">
+                <h2>Ideal Gas Law Explorer</h2>
+                <p>Visualize how pressure, volume, and temperature are related through the ideal gas law: PV = nRT</p>
+                
+                <div class="controls">
+                    <div class="slider-group">
+                        <label for="gas-pressure-slider">Pressure (Pa): <span id="gas-pressure-value">101325</span></label>
+                        <input type="range" id="gas-pressure-slider" min="10000" max="1000000" step="1000" value="101325">
+                    </div>
+                    <div class="slider-group">
+                        <label for="gas-temperature-slider">Temperature (K): <span id="gas-temperature-value">300</span></label>
+                        <input type="range" id="gas-temperature-slider" min="200" max="800" step="5" value="300">
+                    </div>
+                    <div class="slider-group">
+                        <label for="gas-moles-slider">Amount (mol): <span id="gas-moles-value">1.0</span></label>
+                        <input type="range" id="gas-moles-slider" min="0.1" max="5.0" step="0.1" value="1.0">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper">
+                        <h3>P-V Relationship</h3>
+                        <canvas id="gas-pv-chart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="visualization-wrapper">
+                        <h3>Gas Cylinder Visualization</h3>
+                        <div id="gas-cylinder" class="cylinder-container">
+                            <div class="cylinder">
+                                <div class="piston" id="piston"></div>
+                                <div class="gas-particles" id="gas-particles"></div>
+                            </div>
+                            <div class="cylinder-labels">
+                                <span>Volume: <span id="gas-volume-display">0.025 m³</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phase Diagram Viewer -->
+            <section class="demo-section" id="phase-diagram">
+                <h2>Phase Diagram Viewer</h2>
+                <p>Explore the different phases of matter (solid, liquid, gas) as functions of pressure and temperature.</p>
+                
+                <div class="controls">
+                    <div class="slider-group">
+                        <label for="phase-pressure-slider">Pressure (bar): <span id="phase-pressure-value">1.0</span></label>
+                        <input type="range" id="phase-pressure-slider" min="0.001" max="100" step="0.001" value="1.0" class="log-scale">
+                    </div>
+                    <div class="slider-group">
+                        <label for="phase-temperature-slider">Temperature (°C): <span id="phase-temperature-value">25</span></label>
+                        <input type="range" id="phase-temperature-slider" min="-50" max="400" step="1" value="25">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper full-width">
+                        <h3>Water Phase Diagram</h3>
+                        <canvas id="phase-chart" width="600" height="400"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <div class="phase-info">
+                        <h3>Current Phase: <span id="current-phase">Liquid</span></h3>
+                        <p id="phase-description">Water exists as a liquid at these conditions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Heat Engine Simulator -->
+            <section class="demo-section" id="heat-engines">
+                <h2>Heat Engine Simulator</h2>
+                <p>Compare different thermodynamic cycles: Otto (gasoline), Diesel, and Rankine (steam) cycles.</p>
+                
+                <div class="controls">
+                    <div class="cycle-selector">
+                        <label>Cycle Type:</label>
+                        <select id="cycle-type">
+                            <option value="otto">Otto Cycle</option>
+                            <option value="diesel">Diesel Cycle</option>
+                            <option value="rankine">Rankine Cycle</option>
+                        </select>
+                    </div>
+                    <div class="slider-group">
+                        <label for="compression-ratio-slider">Compression Ratio: <span id="compression-ratio-value">8.0</span></label>
+                        <input type="range" id="compression-ratio-slider" min="6" max="20" step="0.5" value="8.0">
+                    </div>
+                    <div class="slider-group">
+                        <label for="max-temp-slider">Maximum Temperature (K): <span id="max-temp-value">2000</span></label>
+                        <input type="range" id="max-temp-slider" min="1000" max="3000" step="50" value="2000">
+                    </div>
+                    <div class="slider-group">
+                        <label for="min-temp-slider">Minimum Temperature (K): <span id="min-temp-value">300</span></label>
+                        <input type="range" id="min-temp-slider" min="250" max="500" step="10" value="300">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper full-width">
+                        <h3 id="cycle-title">Otto Cycle P-V Diagram</h3>
+                        <canvas id="engine-chart" width="600" height="400"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <div class="engine-metrics">
+                        <h3>Performance Metrics</h3>
+                        <p><strong>Efficiency:</strong> <span id="engine-efficiency">45.2%</span></p>
+                        <p><strong>Work Output:</strong> <span id="work-output">850 kJ/kg</span></p>
+                        <p><strong>Heat Input:</strong> <span id="heat-input">1880 kJ/kg</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Entropy/Irreversibility Visualization -->
+            <section class="demo-section" id="entropy">
+                <h2>Entropy and Irreversibility Visualization</h2>
+                <p>Understand how irreversible processes generate entropy and affect system efficiency.</p>
+                
+                <div class="controls">
+                    <div class="slider-group">
+                        <label for="heat-transfer-slider">Heat Transfer (kJ): <span id="heat-transfer-value">100</span></label>
+                        <input type="range" id="heat-transfer-slider" min="10" max="1000" step="10" value="100">
+                    </div>
+                    <div class="slider-group">
+                        <label for="irreversibility-slider">Irreversibility Factor: <span id="irreversibility-value">0.0</span></label>
+                        <input type="range" id="irreversibility-slider" min="0" max="1" step="0.05" value="0.0">
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-wrapper">
+                        <h3>Reversible Process</h3>
+                        <canvas id="reversible-chart" width="400" height="300"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h3>Irreversible Process</h3>
+                        <canvas id="irreversible-chart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <div class="entropy-metrics">
+                        <h3>Entropy Analysis</h3>
+                        <p><strong>Entropy Generation:</strong> <span id="entropy-generation">0.0 kJ/K</span></p>
+                        <p><strong>Process Type:</strong> <span id="process-type">Reversible</span></p>
+                        <p><strong>Efficiency Loss:</strong> <span id="efficiency-loss">0.0%</span></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Interactive Thermodynamics Explorer - Educational tool for understanding thermodynamic principles</p>
+            <p>Built with HTML5, CSS3, and JavaScript - No external dependencies</p>
+        </footer>
+    </div>
+
+    <script src="js/thermodynamics.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
